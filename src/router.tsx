@@ -14,6 +14,8 @@ import { episodeListLoader } from "./pages/episode/EpisodeList.loader";
 import { episodeLoader } from "./pages/episode/Episode.loader";
 import { locationListLoader } from "./pages/location/LocationList.loader";
 import { locationLoader } from "./pages/location/Location.loader";
+import { Login } from "./pages/Login";
+import { PrivateRoute } from "./component/PrivateRoute";
 
 export const router = createBrowserRouter([
   {
@@ -22,7 +24,7 @@ export const router = createBrowserRouter([
     errorElement: <NotFound />,
     children: [
       {
-        element: <CategoryLayout />,
+        element: <PrivateRoute><CategoryLayout /></PrivateRoute>,
         children: [
           {
             index: true,
@@ -56,7 +58,10 @@ export const router = createBrowserRouter([
             loader: locationLoader,
           },
         ],
-      },
+      }, {
+        path: "login",
+        element: <Login />,
+      }
     ],
   },
   {
